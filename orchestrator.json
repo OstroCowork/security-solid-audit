@@ -11,11 +11,20 @@
   "entryStageId": "parallel_audit",
   "audience": "system_only",
   "description": "2-stage read-only governance pipeline running Security Auditor and SOLID Architect in parallel before synthesizing an action report.",
+  "routingPolicy": {
+    "smallWorkspaceMaxEntries": 8,
+    "defaultMaxOutputTokens": 1100,
+    "stageSummaryMaxChars": 1200,
+    "reuseSummaryHint": "Synthesize findings concisely without repeating full file listings."
+  },
   "stages": [
     {
       "id": "parallel_audit",
       "name": "1. Parallel Architecture & Security Scan",
       "kind": "parallel",
+      "roleMode": "read_only",
+      "compactWhenSmall": true,
+      "maxOutputTokens": 1000,
       "enabled": true,
       "maxAgents": 2,
       "assignedAgents": [
