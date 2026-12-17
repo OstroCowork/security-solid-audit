@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "type": "orchestrations",
+  "slug": "security-solid-audit",
+  "name": "security-solid-audit",
+  "displayName": "Parallel Security & SOLID Audit",
+  "version": "1.0.0",
+  "category": "governance",
+  "publisherTier": "official_optional",
+  "removable": true,
+  "entryStageId": "parallel_audit",
+  "audience": "system_only",
+  "description": "2-stage read-only governance pipeline running Security Auditor and SOLID Architect in parallel before synthesizing an action report.",
+  "stages": [
+    {
+      "id": "parallel_audit",
+      "name": "1. Parallel Architecture & Security Scan",
+      "kind": "parallel",
+      "enabled": true,
+      "maxAgents": 2,
+      "assignedAgents": [
+        "principal-solid-architect",
+        "security-isolation-auditor"
+      ],
+      "boundSkills": [
+        "solid-typescript-architect",
+        "secure-api-and-sql-guard"
+      ],
+      "prompt": "Audit the target codebase concurrently for SOLID design violations and zero-trust security risks.",
+      "nextStages": [
+        "synthesis"
+      ]
+    },
+    {
+      "id": "synthesis",
+      "name": "2. Consolidated Remediation Roadmap",
+      "kind": "sequential",
+      "enabled": true,
+      "maxAgents": 1,
+      "assignedAgents": [
+        "principal-solid-architect"
+      ],
+      "boundSkills": [
+        "solid-typescript-architect"
+      ],
+      "prompt": "Synthesize findings into a deduplicated, severity-ranked engineering remediation report.",
+      "nextStages": []
+    }
+  ],
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/security-solid-audit#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/security-solid-audit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/security-solid-audit.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/security-solid-audit"
+  }
+}
