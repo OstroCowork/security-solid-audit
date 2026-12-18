@@ -12,9 +12,10 @@
   "audience": "system_only",
   "description": "2-stage read-only governance pipeline running Security Auditor and SOLID Architect in parallel before synthesizing an action report.",
   "routingPolicy": {
-    "smallWorkspaceMaxEntries": 8,
-    "defaultMaxOutputTokens": 3500,
-    "stageSummaryMaxChars": 1600,
+    "smallWorkspaceMaxEntries": 12,
+    "defaultMaxOutputTokens": 2200,
+    "stageSummaryMaxChars": 1500,
+    "sharedBlackboardMaxChars": 12000,
     "reuseSummaryHint": "Synthesize findings concisely without repeating full file listings."
   },
   "stages": [
@@ -24,7 +25,8 @@
       "kind": "parallel",
       "roleMode": "read_only",
       "compactWhenSmall": true,
-      "maxOutputTokens": 3500,
+      "maxTurns": 4,
+      "maxOutputTokens": 2200,
       "enabled": true,
       "maxAgents": 2,
       "assignedAgents": [
